@@ -6,7 +6,7 @@ Firebase Auth + Firestore + Storage. Client + Admin SDK.
 
 | File | Exports |
 |---|---|
-| `admin.ts` | `getAdminAuth()`, `getAdminDb()`, `getAdminStorage()` — singleton pattern. Firestore `settings({ ignoreUndefinedProperties })` eenmalig in `getAdminDb()` (try/catch: de instance is gedeeld per app). Let op: `initializeFirestore()` van firebase-admin geeft deze optie niet door. |
+| `admin.ts` | `getAdminAuth()`, `getAdminDb()`, `getAdminStorage()` — singleton pattern. Credential: ADC (Cloud Run runtime SA); `FIREBASE_ADMIN_*`-key alleen lokaal/E2E en genegeerd als `K_SERVICE` gezet is. `getSignedUrl()` tekent onder ADC via IAM signBlob (runtime SA heeft `roles/iam.serviceAccountTokenCreator` op zichzelf nodig). Firestore `settings({ ignoreUndefinedProperties })` eenmalig in `getAdminDb()` (try/catch: de instance is gedeeld per app). Let op: `initializeFirestore()` van firebase-admin geeft deze optie niet door. |
 | `admin-utils.ts` | `verifyAdminRequest`, `getUserIdFromToken`, `setUserRole`, `disableUser`, `enableUser`, `getAllUsers`, `getUserById`, `updateUserCredits`, `deleteUser`, `getAllCVs`, `getAdminCVFull`, `deleteAdminCV`, `setupInitialAdmin` |
 | `config.ts` | Firebase client config |
 | `auth.ts` | Client-side auth helpers (`signIn`, `signUp`, OAuth, etc.) |
