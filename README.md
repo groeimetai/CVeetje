@@ -67,7 +67,7 @@ Open [http://localhost:3000](http://localhost:3000) to see the app.
 See `.env.example` for the complete list. Key variables include:
 
 - `NEXT_PUBLIC_FIREBASE_*` - Firebase client configuration
-- `FIREBASE_ADMIN_*` - Firebase Admin SDK credentials
+- `FIREBASE_ADMIN_*` - Firebase Admin SDK key, local dev/E2E only (production on Cloud Run uses Application Default Credentials)
 - `ENCRYPTION_KEY` - For encrypting user API keys
 - `NEXT_PUBLIC_APP_URL` - Your application URL
 

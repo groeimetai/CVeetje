@@ -47,7 +47,7 @@ Geen test framework. Ad-hoc test scripts in repo root (`test-detection.js`, `tes
 
 Copy `.env.example` → `.env.local`. Required:
 - `NEXT_PUBLIC_FIREBASE_*` — Firebase client config
-- `FIREBASE_ADMIN_*` — Admin SDK credentials
+- `FIREBASE_ADMIN_*` — Admin SDK-key, alleen lokaal/E2E. Productie (Cloud Run) gebruikt de runtime service account via ADC en negeert deze vars (`src/lib/firebase/admin.ts`)
 - `ENCRYPTION_KEY` — AES-256 voor API key encryption
 - `MOLLIE_API_KEY` — payments
 - `NEXT_PUBLIC_APP_URL` — application URL
