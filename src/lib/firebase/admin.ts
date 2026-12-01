@@ -35,6 +35,18 @@ function serviceAccountFromEnv(): ServiceAccount | null {
 function getAdminApp(): App {
   if (getApps().length === 0) {
     const serviceAccount = serviceAccountFromEnv();
+    // Tijdens `next build` (o.a. de Docker-build in Cloud Build) is er geen key en
+    // geen metadata-server: ADC zou dan blijven hangen tot de 60s-timeout van de
+    // static export (sitemap.xml). Net als vóór ADC direct falen, zodat callers
+    // (sitemap, generateStaticParams) hun catch/fallback gebruiken.
+    if (
+      !serviceAccount &&
+      !process.env.K_SERVICE &&
+      !process.env.GOOGLE_APPLICATION_CREDENTIALS &&
+      process.env.NEXT_PHASE === 'phase-production-build'
+    ) {
+      throw new Error('[firebase-admin] geen credentials tijdens next build');
+    }
     adminApp = initializeApp({
       // Productie: Application Default Credentials (Cloud Run runtime SA).
       // getSignedUrl() tekent dan via de IAM signBlob-API: de runtime SA heeft
